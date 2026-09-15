@@ -1,0 +1,87 @@
+[project]
+name = "doppelt"
+version = "0.1.0"
+description = "Open-source automated data retention with built-in privacy controls"
+readme = "README.md"
+authors = [
+    { name = "Dani Perez", email = "daniel.perez@modalresonance.com" }
+]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.14"
+keywords = [
+    "data retention",
+    "privacy",
+    "gdpr",
+    "anonymization",
+    "pseudonymization",
+    "data masking",
+    "compliance",
+    "database",
+    "postgresql",
+    "mysql",
+    "sqlite",
+]
+# Linux is the only platform the test suite runs on, so the classifiers don't claim others yet.
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Database",
+    "Topic :: Security",
+]
+dependencies = [
+    "typer>=0.27.2",
+    "pydantic>=2.9",
+    "pyyaml>=6.0",
+    "python-dateutil>=2.9",
+    "sqlalchemy>=2.0",
+    "rich>=13.7",
+    "psycopg[binary]>=3.2",
+    "pymysql>=1.1",
+    "cryptography>=43.0",
+]
+
+[project.urls]
+Documentation = "https://modal-resonance.github.io/doppelt/"
+Repository = "https://github.com/Modal-Resonance/doppelt"
+Changelog = "https://github.com/Modal-Resonance/doppelt/blob/main/CHANGELOG.md"
+
+[project.scripts]
+doppelt = "doppelt.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.16.7",
+    "testcontainers[postgres,mysql]>=4.9",
+    "types-pyyaml>=6.0",
+    "types-python-dateutil>=2.9",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "postgres: test runs against a real PostgreSQL container",
+    "mysql: test runs against a real MySQL container",
+    "sqlite: test runs against a SQLite database",
+]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["plans", "docs"]
+
+[tool.mypy]
+# `uv run mypy` with no arguments checks these, as CI does.
+files = ["src", "tests"]

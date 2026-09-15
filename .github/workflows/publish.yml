@@ -1,0 +1,121 @@
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # setup-uv publishes only full version tags, such as `v10.4.0`, with no `v10` tag to follow.
+      - uses: astral-sh/setup-uv@v10.4.0
+      # The version is edited by hand in `pyproject.toml`. This catches a tag pushed without
+      # bumping it, which would otherwise publish the previous version's number again.
+      - name: Check that the tag matches the package version
+        run: |
+          package_version="$(uv version --short)"
+          if [ "v${package_version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} doesn't match version ${package_version} in pyproject.toml"
+            exit 1
+          fi
+      # The docs of each release are a copy made by hand before tagging. Without it, the docs
+      # deployed after the release would still describe the previous version.
+      - name: Check that the docs have a version for this release
+        run: |
+          package_version="$(uv version --short)"
+          if ! jq -e --arg version "${package_version}" 'index($version)' docs/versions.json; then
+            echo "docs/versions.json has no version ${package_version}. Run" \
+              "\`npm run docusaurus docs:version ${package_version}\` in docs/ and commit the result."
+            exit 1
+          fi
+      - run: uv build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  # The release starts as a draft, which only maintainers can see. Creating it before the PyPI
+  # upload, which can't be undone, catches problems with the release notes or files while they can
+  # still be fixed by moving the tag.
+  draft-release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      # Takes the release notes from the newest version section of CHANGELOG.md, the one right
+      # below `## [Unreleased]`.
+      - uses: ffurrer2/extract-release-notes@v3
+        with:
+          release_notes_file: RELEASE_NOTES.md
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - name: Create a draft GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --draft --verify-tag --notes-file RELEASE_NOTES.md
+
+  # Publishing to TestPyPI first catches upload problems, such as rejected metadata, before
+  # anything reaches PyPI, where a version number can never be uploaded twice.
+  publish-testpypi:
+    needs: draft-release
+    runs-on: ubuntu-latest
+    # The environment name must match the trusted publisher registered on TestPyPI.
+    environment: test.pypi
+    permissions:
+      # Trusted Publishing authenticates with a GitHub OIDC token instead of an API token.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  publish-pypi:
+    needs: publish-testpypi
+    runs-on: ubuntu-latest
+    # The environment name must match the trusted publisher registered on PyPI.
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  publish-release:
+    needs: publish-pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish the draft GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # The job doesn't check out the repository, so `gh` is told which one to use.
+        run: gh release edit "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --draft=false
+
+  docs:
+    needs: publish-release
+    uses: ./.github/workflows/docs.yml
+    # A called workflow can only use the permissions its caller grants.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

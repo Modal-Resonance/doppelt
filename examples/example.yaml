@@ -1,0 +1,7 @@
+policies:
+  - table: "employees"
+    connection:
+      url: "sqlite:///examples/example.db"
+    retention: "3 years after created_at"
+    timezone: "UTC"
+    delete_row: true

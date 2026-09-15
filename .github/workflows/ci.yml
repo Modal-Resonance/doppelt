@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Lets the release workflow run the same checks before it publishes anything.
+  workflow_call:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # uv installs the Python version pinned in `.python-version`.
+      - uses: astral-sh/setup-uv@v10.4.0
+      # `--locked` fails if `uv.lock` is out of date with `pyproject.toml`, instead of updating it.
+      - run: uv sync --locked
+      - run: uv run ruff check src tests
+      - run: uv run mypy
+      # The PostgreSQL and MySQL tests use Testcontainers, which talks to the Docker daemon that
+      # GitHub's Ubuntu runners provide.
+      - run: uv run pytest
