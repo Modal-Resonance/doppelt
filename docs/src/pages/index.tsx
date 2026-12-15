@@ -1,6 +1,7 @@
 import React from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
@@ -12,7 +13,7 @@ function HeroBanner() {
     <header className={clsx('hero hero--doppelt', styles.heroBanner)}>
       <div className="container">
         <img
-          src="/img/wordmark-opt-a.svg"
+          src={useBaseUrl('/img/wordmark-opt-a.svg')}
           alt={siteConfig.title}
           className={styles.heroLogo}
         />

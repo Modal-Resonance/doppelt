@@ -56,8 +56,16 @@
 }
 
 /* ── Navbar ─────────────────────────────────────────────── */
+/* The navbar and the hero paint the same gradient relative to the viewport, so on the landing
+   page they read as one continuous background. Spread over each box, the gradient would restart at
+   the top of the hero and show a seam. */
 .navbar {
-  background: linear-gradient(135deg, #08143d 0%, #0d2060 50%, #0a3550 100%);
+  background: linear-gradient(135deg, #08143d 0%, #0d2060 50%, #0a3550 100%) fixed;
+}
+
+/* The navbar's shadow draws a line between the navbar and the hero on the landing page. */
+.plugin-pages .navbar {
+  box-shadow: none;
 }
 
 /* The navbar always has a dark background, so force the color mode toggle
@@ -68,7 +76,7 @@
 
 /* ── Hero ───────────────────────────────────────────────── */
 .hero--doppelt {
-  background: linear-gradient(135deg, #08143d 0%, #0d2060 50%, #0a3550 100%);
+  background: linear-gradient(135deg, #08143d 0%, #0d2060 50%, #0a3550 100%) fixed;
   color: #e8f0fe;
 }
 
