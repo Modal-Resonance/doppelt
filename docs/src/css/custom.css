@@ -31,7 +31,9 @@
 }
 
 /* ── Dark mode ──────────────────────────────────────────── */
-[data-theme='dark'] {
+/* Docusaurus sets its dark colors on `html[data-theme=dark]`, which outranks `[data-theme='dark']`,
+   so these need the `html` too. */
+html[data-theme='dark'] {
   --ifm-color-primary:          #79dfe1;
   --ifm-color-primary-dark:     #5ed7da;
   --ifm-color-primary-darker:   #4dd3d6;
@@ -60,6 +62,12 @@
    page they read as one continuous background. Spread over each box, the gradient would restart at
    the top of the hero and show a seam. */
 .navbar {
+  background: linear-gradient(135deg, #08143d 0%, #0d2060 50%, #0a3550 100%) fixed;
+}
+
+/* In dark mode the doc pages continue the navbar's gradient, so the navbar and the page read as
+   one background. */
+html[data-theme='dark'].plugin-docs .main-wrapper {
   background: linear-gradient(135deg, #08143d 0%, #0d2060 50%, #0a3550 100%) fixed;
 }
 
