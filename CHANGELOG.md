@@ -7,7 +7,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-TBD
+- README improvements and stylistic changes in doc after v0.1.0 release.
 
 ## [0.1.0] - 2026-09-15
 
