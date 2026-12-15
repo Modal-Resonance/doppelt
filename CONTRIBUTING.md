@@ -25,6 +25,39 @@
   ```
 - Before committing, run `./scripts/format-changed.sh` to format only the Python files
   you've changed. Avoid `ruff format .`, which reformats the entire project.
+- To run `doppelt` from the source tree, prefix it with `uv run`:
+  ```
+  uv run doppelt validate --config examples/example.yaml
+  uv run doppelt execute --dry-run --config examples/example.yaml
+  ```
+
+## Documentation
+
+The documentation site lives in `docs/` and is built with [Docusaurus](https://docusaurus.io/).
+To preview it while you edit it:
+
+```
+cd docs
+npm install
+npm start
+```
+
+The site is served at `http://localhost:3000/doppelt/` and reloads when you save a file. To see
+the site as GitHub Pages will serve it, run `npm run build && npm run serve` instead.
+
+The site keeps one copy of the docs for each release, and readers pick a version from the navbar:
+
+- `docs/docs/` holds the docs of the next release. Edit these when you change doppelt. The local
+  preview shows them as "Next (unreleased)". The published site leaves them out, since it is only
+  deployed when a release is made.
+- `docs/versioned_docs/version-X.Y.Z/` holds the docs as they were when `X.Y.Z` was released. Edit
+  these only to fix a mistake in the docs of that release.
+
+The documentation is hosted on GitHub Pages at
+[modal-resonance.github.io/doppelt](https://modal-resonance.github.io/doppelt/). The `Publish`
+workflow deploys it at the end of every release, once the package is on PyPI. To deploy without a
+release, for example after fixing a mistake in the docs of a released version, run the `Docs`
+workflow by hand from the Actions tab.
 
 ## Releasing
 

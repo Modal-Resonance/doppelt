@@ -56,9 +56,9 @@ policies:
         encryption_key: "env:DOPPELT_AES_KEY"
 ```
 
-See [Writing Retention Policies](../user-guide/writing-retention-policies/introduction) for the retention rule syntax and a full explanation of the available actions (`delete_row`, `soft_delete_row`, `encrypt`, `mask`).
+See [Retention Policies](../user-guide/retention-policies/introduction) for the retention rule syntax and a full explanation of the available actions (`delete_row`, `soft_delete_row`, `encrypt`, `mask`).
 
-Several policies can target the same table, but each column of a table can be written by only one policy, and no policy can write to a column that a policy on the same table uses for its retention. See [Multiple policies](../user-guide/writing-retention-policies/introduction#multiple-policies).
+Several policies can target the same table, but each column of a table can be written by only one policy, and no policy can write to a column that a policy on the same table uses for its retention. See [Multiple policies](../user-guide/retention-policies/introduction#multiple-policies).
 
 A policy's action is optional as long as `notification` is set — see [Notifications](../user-guide/notifications/introduction) for operator-facing alerts about rows approaching or past their retention window.
 
@@ -295,7 +295,7 @@ The key is encoded as base64. An `encryption_key` must be exactly **32 bytes (25
 | TEXT, VARCHAR, CHAR, CLOB | `doppelt-encrypted:<key id>:<base64>` |
 | BYTEA, BLOB | The bytes of `doppelt-encrypted:`, the 4-byte key id, and the encrypted bytes |
 
-BOOLEAN, INTEGER, NUMERIC, TIMESTAMP, DATE, UUID, ENUM, SET, INET, ARRAY, and spatial types are not supported and cause a hard error. JSON, JSONB, XML, and HSTORE aren't wired up end-to-end yet either — see [Encryption](../user-guide/writing-retention-policies/actions/column/encryption#unsupported-column-types) for why.
+BOOLEAN, INTEGER, NUMERIC, TIMESTAMP, DATE, UUID, ENUM, SET, INET, ARRAY, and spatial types are not supported and cause a hard error. JSON, JSONB, XML, and HSTORE aren't wired up end-to-end yet either — see [Encryption](../user-guide/retention-policies/actions/column/encryption#unsupported-column-types) for why.
 
 ##### Constraint behaviour for `encrypt`
 
@@ -310,7 +310,7 @@ BOOLEAN, INTEGER, NUMERIC, TIMESTAMP, DATE, UUID, ENUM, SET, INET, ARRAY, and sp
 
 ##### `hash`
 
-`hash` writes `doppelt-hash:<key id>:<digest>`, where `<digest>` is the HMAC-SHA256 hex digest of the original value. The value is 86 characters long. Text columns only. See [Hashing](../user-guide/writing-retention-policies/actions/column/hashing) for its constraint behaviour.
+`hash` writes `doppelt-hash:<key id>:<digest>`, where `<digest>` is the HMAC-SHA256 hex digest of the original value. The value is 86 characters long. Text columns only. See [Hashing](../user-guide/retention-policies/actions/column/hashing) for its constraint behaviour.
 
 ---
 

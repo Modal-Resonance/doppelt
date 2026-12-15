@@ -93,12 +93,6 @@ const config: Config = {
           label: 'Reference',
         },
         {
-          type: 'docSidebar',
-          sidebarId: 'contributingSidebar',
-          position: 'left',
-          label: 'Contributing',
-        },
-        {
           type: 'docsVersionDropdown',
           position: 'right',
         },

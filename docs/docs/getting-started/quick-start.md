@@ -96,5 +96,5 @@ Doppelt gives you a safe way to audit retention compliance before touching produ
 
 - [Notifications](../user-guide/notifications/introduction) — get alerted about due or upcoming rows before you enable any deletion, so you can adopt Doppelt gradually without fear of losing data
 - [Configuration Reference](../reference/config-schema) — connect to PostgreSQL, MySQL, or MariaDB
-- [Writing Retention Policies](../user-guide/writing-retention-policies/introduction) — retention rule syntax and timezone handling
+- [Retention Policies](../user-guide/retention-policies/introduction) — retention rule syntax and timezone handling
 - [CLI Reference](../reference/cli-reference) — `validate`, `execute`, and `decrypt` flags

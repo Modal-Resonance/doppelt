@@ -31,7 +31,7 @@ Due rows     142
 
 Common entry points:
 - [Quick Start](../getting-started/quick-start) — run your first audit against a local SQLite database
-- [Writing Retention Policies](writing-retention-policies/introduction) — define what to do with expired rows
+- [Retention Policies](retention-policies/introduction) — define what to do with expired rows
 - [CLI Reference](../reference/cli-reference) — all flags and subcommands
 - [Configuration Reference](../reference/config-schema) — complete YAML schema
 
