@@ -65,9 +65,9 @@ html[data-theme='dark'] {
   background: linear-gradient(135deg, #08143d 0%, #0d2060 50%, #0a3550 100%) fixed;
 }
 
-/* In dark mode the doc pages continue the navbar's gradient, so the navbar and the page read as
-   one background. */
-html[data-theme='dark'].plugin-docs .main-wrapper {
+/* In dark mode every page continues the navbar's gradient, so the navbar and the page read as one
+   background. */
+html[data-theme='dark'] .main-wrapper {
   background: linear-gradient(135deg, #08143d 0%, #0d2060 50%, #0a3550 100%) fixed;
 }
 
