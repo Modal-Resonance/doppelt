@@ -10,7 +10,7 @@ Read the [documentation](https://modal-resonance.github.io/doppelt/) to get star
 
 ## Installation
 
-Doppelt requires Python 3.14 or newer. Install it with `pip`, `pipx` or `uv`:
+Doppelt requires Python 3.11 or newer. Install it with `pip`, `pipx` or `uv`:
 
 ```bash
 pip install doppelt
@@ -22,13 +22,16 @@ Any of these puts a `doppelt` executable on your `PATH`.
 
 ## Quick start with SQLite
 
-The [`examples`](https://github.com/Modal-Resonance/doppelt/tree/main/examples) folder of the
-repository has a sample SQLite database and a policy for it. To try `doppelt` on it, clone the
-repository and run a dry-run audit from its root:
+The [`examples`](https://github.com/Modal-Resonance/doppelt/tree/v0.1.0/examples) folder of the
+repository has a sample SQLite database and a policy for it. To try `doppelt` on it, download both
+into an `examples` folder and run a dry-run audit from the folder above it. The policy finds the
+database by the relative path `examples/example.db`.
 
 ```bash
-git clone https://github.com/Modal-Resonance/doppelt.git
-cd doppelt
+curl -fsSL --create-dirs -o examples/example.yaml \
+  https://raw.githubusercontent.com/Modal-Resonance/doppelt/v0.1.0/examples/example.yaml
+curl -fsSL --create-dirs -o examples/example.db \
+  https://raw.githubusercontent.com/Modal-Resonance/doppelt/v0.1.0/examples/example.db
 doppelt execute --dry-run --config examples/example.yaml
 ```
 

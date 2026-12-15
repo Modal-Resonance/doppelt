@@ -10,11 +10,11 @@ sidebar_position: 1
 
 ### Python
 
-Doppelt requires **Python 3.14 or newer**. It's a pure-Python package — no separate runtime or native binary to install.
+Doppelt requires **Python 3.11 or newer**. It's a pure-Python package — no separate runtime or native binary to install.
 
 ### Operating System
 
-Doppelt is developed and tested on **Linux**. It should run anywhere Python 3.14 does, but macOS and Windows are untested.
+Doppelt is developed and tested on **Linux**. It should run anywhere Python 3.11 or newer does, but macOS and Windows are untested.
 
 ### Databases
 

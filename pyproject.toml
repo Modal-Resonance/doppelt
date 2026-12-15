@@ -8,7 +8,7 @@ authors = [
 ]
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 keywords = [
     "data retention",
     "privacy",
@@ -31,6 +31,9 @@ classifiers = [
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Topic :: Database",
     "Topic :: Security",
@@ -85,3 +88,5 @@ extend-exclude = ["plans", "docs"]
 [tool.mypy]
 # `uv run mypy` with no arguments checks these, as CI does.
 files = ["src", "tests"]
+# Checks against the oldest Python that doppelt supports, so that code needing a newer one fails here.
+python_version = "3.11"

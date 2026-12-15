@@ -10,10 +10,16 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Every Python version that doppelt supports.
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v7
-      # uv installs the Python version pinned in `.python-version`.
+      # uv installs this Python version, which takes precedence over `.python-version`.
       - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: ${{ matrix.python-version }}
       # `--locked` fails if `uv.lock` is out of date with `pyproject.toml`, instead of updating it.
       - run: uv sync --locked
       - run: uv run ruff check src tests
