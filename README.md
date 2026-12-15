@@ -22,16 +22,16 @@ Any of these puts a `doppelt` executable on your `PATH`.
 
 ## Quick start with SQLite
 
-The [`examples`](https://github.com/Modal-Resonance/doppelt/tree/v0.1.0/examples) folder of the
+The [`examples`](https://github.com/Modal-Resonance/doppelt/tree/main/examples) folder of the
 repository has a sample SQLite database and a policy for it. To try `doppelt` on it, download both
 into an `examples` folder and run a dry-run audit from the folder above it. The policy finds the
 database by the relative path `examples/example.db`.
 
 ```bash
 curl -fsSL --create-dirs -o examples/example.yaml \
-  https://raw.githubusercontent.com/Modal-Resonance/doppelt/v0.1.0/examples/example.yaml
+  https://raw.githubusercontent.com/Modal-Resonance/doppelt/main/examples/example.yaml
 curl -fsSL --create-dirs -o examples/example.db \
-  https://raw.githubusercontent.com/Modal-Resonance/doppelt/v0.1.0/examples/example.db
+  https://raw.githubusercontent.com/Modal-Resonance/doppelt/main/examples/example.db
 doppelt execute --dry-run --config examples/example.yaml
 ```
 

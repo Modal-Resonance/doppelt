@@ -77,15 +77,13 @@ Releases are published to [PyPI](https://pypi.org/project/doppelt/) and to GitHu
 1. Set `version = "X.Y.Z"` in `pyproject.toml` and run `uv lock`.
 2. In `CHANGELOG.md`, rename the `## [Unreleased]` section to `## [X.Y.Z] - YYYY-MM-DD`, add a new
    empty `## [Unreleased]` section above it, and update the links at the bottom of the file.
-3. In `README.md`, change the tag in the links of the quick start to `vX.Y.Z`, so that the example
-   it downloads matches the release.
-4. Copy the docs of the release into a new docs version:
+3. Copy the docs of the release into a new docs version:
    ```
    cd docs
    npm run docusaurus docs:version X.Y.Z
    ```
-5. Commit these changes on `main` and push them.
-6. Tag the commit and push the tag:
+4. Commit these changes on `main` and push them.
+5. Tag the commit and push the tag:
    ```
    git tag vX.Y.Z
    git push origin vX.Y.Z
