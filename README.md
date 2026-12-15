@@ -68,31 +68,3 @@ doppelt:
 The username and password go in the URL. If either contains characters such as `@`, `:` or `/`,
 write them percent-encoded, as explained in the
 [Configuration Reference](https://modal-resonance.github.io/doppelt/docs/reference/config-schema#credentials).
-
-If several policies share the same database, name it once under `connections` and reference it by `id`:
-
-```yaml
-connections:
-  - id: "primary_db"
-    url: "postgresql+psycopg://doppelt_user:s3cr3t@db.internal:5432/myapp"
-
-policies:
-  - table: "user_events"
-    connection: "primary_db"
-    retention: "90 days after created_at"
-    delete_row: true
-
-  - table: "user_profiles"
-    connection: "primary_db"
-    retention: "180 days after updated_at"
-    timezone: "Europe/Berlin"
-    primary_key: "user_id"
-    columns:
-      email:
-        strategy: encrypt
-        encryption_key: "env:DOPPELT_AES_KEY"
-
-doppelt:
-  connection:
-    url: "sqlite:///:memory:"
-```
