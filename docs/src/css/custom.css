@@ -22,11 +22,6 @@
   --ifm-navbar-link-color:       #e8f0fe;
   --ifm-navbar-link-hover-color: #8ce7c3;
 
-  --ifm-footer-background-color: #06102e;
-  --ifm-footer-color:            #c8d8f8;
-  --ifm-footer-link-color:       #8ce7c3;
-  --ifm-footer-link-hover-color: #79dfe1;
-
   --docusaurus-highlighted-code-line-bg: rgba(140, 231, 195, 0.15);
 }
 
@@ -49,11 +44,6 @@ html[data-theme='dark'] {
   --ifm-navbar-link-color:       #e8f0fe;
   --ifm-navbar-link-hover-color: #8ce7c3;
 
-  --ifm-footer-background-color: #06102e;
-  --ifm-footer-color:            #c8d8f8;
-  --ifm-footer-link-color:       #8ce7c3;
-  --ifm-footer-link-hover-color: #79dfe1;
-
   --docusaurus-highlighted-code-line-bg: rgba(121, 223, 225, 0.15);
 }
 
@@ -74,6 +64,18 @@ html[data-theme='dark'] .main-wrapper {
 /* The navbar's shadow draws a line between the navbar and the hero on the landing page. */
 .plugin-pages .navbar {
   box-shadow: none;
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+/* The footer's `dark` style sets Infima's grey on the footer itself, which takes precedence over
+   values set on the page, so the footer's colors go on the same element, with a more specific
+   selector. */
+.footer.footer--dark {
+  --ifm-footer-background-color: #06102e;
+  --ifm-footer-color:            #c8d8f8;
+  --ifm-footer-link-color:       #8ce7c3;
+  --ifm-footer-link-hover-color: #79dfe1;
+  --ifm-footer-title-color:      #ffffff;
 }
 
 /* The navbar always has a dark background, so force the color mode toggle
