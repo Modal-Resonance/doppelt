@@ -1,3 +1,17 @@
+# Contributing to Doppelt
+
+Thanks for helping improve Doppelt. Bug reports, documentation fixes and code are all welcome.
+
+- **Bugs and ideas**: open an [issue](https://github.com/Modal-Resonance/doppelt/issues). For a
+  bug, include the doppelt version (`doppelt version`), the database and its version, and the
+  config with credentials and keys removed.
+- **Security problems**: don't open an issue. Follow [SECURITY.md](SECURITY.md) instead.
+- **Code**: for anything bigger than a small fix, open an issue first, so we can agree on the
+  approach before you spend time on it. Then send a pull request against `main`, with tests for
+  the change and an entry in `CHANGELOG.md` under `[Unreleased]`.
+
+Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Running Tests
 
 - **Unit tests**:
