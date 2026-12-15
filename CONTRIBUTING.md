@@ -53,6 +53,16 @@ The site keeps one copy of the docs for each release, and readers pick a version
 - `docs/versioned_docs/version-X.Y.Z/` holds the docs as they were when `X.Y.Z` was released. Edit
   these only to fix a mistake in the docs of that release.
 
+Each way of running the site shows different versions:
+
+- `npm start` opens on the latest release, not on the docs you are editing. To see your changes to
+  `docs/docs/`, pick "Next (unreleased)" in the version menu at the top right, or open a page under
+  `http://localhost:3000/doppelt/docs/next/`.
+- `npm run build && npm run serve` shows only the released versions, as the published site does,
+  so changes to `docs/docs/` never appear there.
+- Changes to `docs/docs/` reach the published site only when a release copies them into a new
+  version.
+
 The documentation is hosted on GitHub Pages at
 [modal-resonance.github.io/doppelt](https://modal-resonance.github.io/doppelt/). The `Publish`
 workflow deploys it at the end of every release, once the package is on PyPI. To deploy without a
