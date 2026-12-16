@@ -89,7 +89,8 @@ workflow by hand from the Actions tab.
 ## Releasing
 
 Releases are published to [PyPI](https://pypi.org/project/doppelt/) and to GitHub Releases by the
-`Publish` workflow, which runs when a `v*` tag is pushed. To release version `X.Y.Z`:
+`Publish` workflow, which runs when a `v*` tag is pushed. The workflow publishes to TestPyPI first,
+and then needs a maintainer's approval before it publishes to PyPI. To release version `X.Y.Z`:
 
 1. Set `version = "X.Y.Z"` in `pyproject.toml` and run `uv lock`.
 2. In `CHANGELOG.md`, rename the `## [Unreleased]` section to `## [X.Y.Z] - YYYY-MM-DD`, add a new
@@ -105,12 +106,26 @@ Releases are published to [PyPI](https://pypi.org/project/doppelt/) and to GitHu
    git tag vX.Y.Z
    git push origin vX.Y.Z
    ```
+6. The `Publish` workflow runs the checks and tests, builds the package and uploads it to
+   [TestPyPI](https://test.pypi.org/project/doppelt/).
+7. **The workflow then stops and waits for approval.** Nothing reaches PyPI until a required
+   reviewer of the `pypi` environment approves it. Use the pause to try the package from TestPyPI,
+   for example on the oldest supported Python:
+   ```
+   uvx --python 3.11 --index-url https://test.pypi.org/simple/ \
+     --extra-index-url https://pypi.org/simple/ --index-strategy unsafe-best-match \
+     doppelt==X.Y.Z version
+   ```
+   TestPyPI doesn't have doppelt's dependencies, so they come from PyPI. The `unsafe-best-match`
+   strategy lets uv pick each package from whichever index has the best version.
+8. Approve it: open the `Publish` run in the Actions tab, select **Review deployments**, tick
+   `pypi` and approve. The workflow uploads the package to PyPI, publishes the GitHub release and
+   deploys the docs.
 
-The workflow then runs the tests, checks that the tag matches the version in `pyproject.toml` and
-that the docs have a version for it, and builds the package. It creates a draft GitHub release with
-the built files and the changelog section of that version as its notes, publishes the package to
-TestPyPI and then to PyPI, publishes the GitHub release, and finally deploys the docs.
+A version can be uploaded to PyPI and to TestPyPI only once:
 
-A version can be uploaded to PyPI only once. If the workflow fails before the PyPI upload, delete
-the draft release if there is one, fix the problem, move the tag to the fixed commit and push it
-again. If a job after the PyPI upload fails, re-run it from the Actions tab.
+- If the workflow fails before the TestPyPI upload, delete the draft release if there is one, fix
+  the problem, move the tag to the fixed commit and push it again.
+- If the package on TestPyPI turns out to be broken, reject the deployment. The version can't be
+  uploaded again, so fix the problem and release it under the next version number.
+- If a job after the PyPI upload fails, re-run it from the Actions tab.
