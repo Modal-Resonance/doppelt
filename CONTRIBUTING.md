@@ -12,38 +12,41 @@ Thanks for helping improve Doppelt. Bug reports, documentation fixes and code ar
 
 Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Running Tests
-
-- **Unit tests**:
-  ```
-  uv run pytest
-  ```
-- **Type check**, which CI also runs:
-  ```
-  uv run mypy
-  ```
-
 ## Setup
 
 - Install [uv](https://docs.astral.sh/uv/); it manages the virtual environment, dependencies,
   and the Python interpreter itself, so no separate Python install or asdf plugin is needed.
 - Run `uv sync` to create the virtualenv and install dependencies.
-- Run `uv run pre-commit install` once to install the git hooks, which run the same checks as CI:
+- Run `uv run pre-commit install` once to install the git hooks:
   - On `git commit`: `ruff check`, a `ruff format --check` of the staged files, and `mypy`.
   - On `git push`: the same checks again. The push is aborted if any of them fail.
-- To run the same checks by hand, without committing or pushing, use the commands below. They work
-  whether or not the hooks are installed.
-  ```
-  uv run pre-commit run               # on the staged files
-  uv run pre-commit run --all-files   # on every file
-  ```
-- Before committing, run `./scripts/format-changed.sh` to format only the Python files
-  you've changed. Avoid `ruff format .`, which reformats the entire project.
 - To run `doppelt` from the source tree, prefix it with `uv run`:
   ```
   uv run doppelt validate --config examples/example.yaml
   uv run doppelt execute --dry-run --config examples/example.yaml
   ```
+
+## Checks
+
+CI runs `ruff check`, `mypy` and the tests on every push to `main` and on every pull request.
+Run them before you push:
+
+- **Lint, format and type checks**, the same ones the git hooks run. These commands work whether
+  or not the hooks are installed:
+  ```
+  uv run pre-commit run               # on the staged files
+  uv run pre-commit run --all-files   # on every file
+  ```
+- **Tests**, which the hooks leave out because they take longer:
+  ```
+  uv run pytest
+  ```
+  The PostgreSQL and MySQL tests start their databases in containers with
+  [Testcontainers](https://testcontainers.com/), so they need Docker or Podman. Podman needs its
+  Docker-compatible socket turned on once, with `systemctl --user enable --now podman.socket`, and
+  `DOCKER_HOST` set to `unix:///run/user/$(id -u)/podman/podman.sock`.
+- **Formatting**: if the format check fails, run `./scripts/format-changed.sh` to format only the
+  Python files you've changed. Avoid `ruff format .`, which reformats the entire project.
 
 ## Documentation
 
