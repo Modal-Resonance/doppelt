@@ -1,6 +1,6 @@
 [project]
 name = "doppelt"
-version = "0.1.0"
+version = "0.1.1"
 description = "Open-source automated data retention with built-in privacy controls"
 readme = "README.md"
 authors = [
