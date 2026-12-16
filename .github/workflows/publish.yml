@@ -24,14 +24,16 @@ jobs:
             echo "Tag ${GITHUB_REF_NAME} doesn't match version ${package_version} in pyproject.toml"
             exit 1
           fi
-      # The docs of each release are a copy made by hand before tagging. Without it, the docs
-      # deployed after the release would still describe the previous version.
+      # The docs have one version per minor release, such as `0.1` for every 0.1.x, copied by hand
+      # before the first release of that minor version. Without it, the docs deployed after the
+      # release would still describe the previous minor version.
       - name: Check that the docs have a version for this release
         run: |
           package_version="$(uv version --short)"
-          if ! jq -e --arg version "${package_version}" 'index($version)' docs/versions.json; then
-            echo "docs/versions.json has no version ${package_version}. Run" \
-              "\`npm run docusaurus docs:version ${package_version}\` in docs/ and commit the result."
+          docs_version="${package_version%.*}"
+          if ! jq -e --arg version "${docs_version}" 'index($version)' docs/versions.json; then
+            echo "docs/versions.json has no version ${docs_version}. Run" \
+              "\`npm run docusaurus docs:version ${docs_version}\` in docs/ and commit the result."
             exit 1
           fi
       - run: uv build

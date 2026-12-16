@@ -62,13 +62,18 @@ npm start
 The site is served at `http://localhost:3000/doppelt/` and reloads when you save a file. To see
 the site as GitHub Pages will serve it, run `npm run build && npm run serve` instead.
 
-The site keeps one copy of the docs for each release, and readers pick a version from the navbar:
+The site keeps one copy of the docs for each minor version, such as `0.1` for every 0.1.x release,
+and readers pick a version from the navbar:
 
 - `docs/docs/` holds the docs of the next release. Edit these when you change doppelt. The local
   preview shows them as "Next (unreleased)". The published site leaves them out, since it is only
   deployed when a release is made.
-- `docs/versioned_docs/version-X.Y.Z/` holds the docs as they were when `X.Y.Z` was released. Edit
-  these only to fix a mistake in the docs of that release.
+- `docs/versioned_docs/version-X.Y/` holds the docs of the `X.Y.*` releases. Edit these to fix a
+  mistake in them, or to add the doc changes of a patch release.
+
+When the list of versions grows long, remove the old ones that no longer matter: delete them from
+`docs/versions.json`, and delete their folder in `docs/versioned_docs/` and their file in
+`docs/versioned_sidebars/`. Their docs stay readable on GitHub, in `docs/docs/` at the release tag.
 
 Each way of running the site shows different versions:
 
@@ -95,11 +100,14 @@ and then needs a maintainer's approval before it publishes to PyPI. To release v
 1. Set `version = "X.Y.Z"` in `pyproject.toml` and run `uv lock`.
 2. In `CHANGELOG.md`, rename the `## [Unreleased]` section to `## [X.Y.Z] - YYYY-MM-DD`, add a new
    empty `## [Unreleased]` section above it, and update the links at the bottom of the file.
-3. Copy the docs of the release into a new docs version:
+3. For the first release of a minor or major version (`X.Y.0`), copy the docs into a new docs
+   version:
    ```
    cd docs
-   npm run docusaurus docs:version X.Y.Z
+   npm run docusaurus docs:version X.Y
    ```
+   A patch release uses the existing `X.Y` docs version. If it changes the docs, make the same
+   changes in `docs/versioned_docs/version-X.Y/`.
 4. Commit these changes on `main` and push them.
 5. Tag the commit and push the tag:
    ```
